@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>આરોગ્ય યોજના — સોરાયસિસ અને પાઈલ્સ માટે જીવનશૈલી માર્ગદર્શન</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@300;400;500;600;700;800&family=Tillana:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f4efe6;
+    --paper:#fbf8f1;
+    --ink:#2c2a25;
+    --muted:#6e6a5f;
+    --sage:#5f7a52;
+    --sage-deep:#41573a;
+    --sage-soft:#e3ead9;
+    --terra:#b5623a;
+    --terra-soft:#f3e0d6;
+    --amber:#c4862a;
+    --amber-soft:#f7ecd4;
+    --red:#a8392f;
+    --red-soft:#f6e1de;
+    --line:#e0d8c8;
+    --shadow:0 8px 30px rgba(58,50,35,.10);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:78px}
+  body{
+    font-family:'Mukta',sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.75;
+    font-size:17px;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.display{font-family:'Tillana',cursive;font-weight:600;line-height:1.3}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+
+  /* NAV */
+  header.nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(251,248,241,.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:12px 20px;max-width:1040px;margin:0 auto}
+  .brand{font-family:'Tillana';font-size:20px;color:var(--sage-deep);font-weight:700;white-space:nowrap}
+  .brand span{color:var(--terra)}
+  nav.links{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+  nav.links a{
+    text-decoration:none;color:var(--muted);font-size:14.5px;font-weight:500;
+    padding:6px 11px;border-radius:20px;transition:.2s;
+  }
+  nav.links a:hover{background:var(--sage-soft);color:var(--sage-deep)}
+
+  /* HERO */
+  .hero{
+    background:
+      radial-gradient(900px 400px at 80% -10%, rgba(95,122,82,.18), transparent),
+      radial-gradient(700px 300px at 0% 10%, rgba(181,98,58,.12), transparent),
+      var(--paper);
+    border-bottom:1px solid var(--line);
+    padding:54px 0 46px;
+  }
+  .eyebrow{display:inline-block;font-size:13px;letter-spacing:1px;text-transform:uppercase;
+    color:var(--terra);font-weight:700;background:var(--terra-soft);padding:5px 14px;border-radius:30px;margin-bottom:18px}
+  .hero h1{font-size:clamp(30px,5vw,46px);color:var(--sage-deep);max-width:18ch}
+  .hero p.sub{font-size:18px;color:var(--muted);max-width:60ch;margin-top:14px}
+  .stats{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+  .stat{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 18px;box-shadow:var(--shadow)}
+  .stat b{display:block;font-family:'Tillana';font-size:20px;color:var(--sage-deep)}
+  .stat small{color:var(--muted);font-size:13px}
+
+  /* SECTIONS */
+  section{padding:50px 0;border-bottom:1px solid var(--line)}
+  .sec-head{display:flex;align-items:center;gap:14px;margin-bottom:8px}
+  .sec-num{flex:none;width:42px;height:42px;border-radius:12px;background:var(--sage);color:#fff;
+    display:grid;place-items:center;font-family:'Tillana';font-size:20px;font-weight:700}
+  .sec-head h2{font-size:clamp(24px,3.5vw,32px);color:var(--ink)}
+  .sec-intro{color:var(--muted);max-width:70ch;margin:6px 0 26px}
+
+  /* CALLOUTS */
+  .callout{border-radius:16px;padding:20px 22px;margin:18px 0;border:1px solid;display:flex;gap:14px;align-items:flex-start}
+  .callout .ic{font-size:24px;line-height:1.2}
+  .callout.warn{background:var(--red-soft);border-color:#e7b3ac;color:#5e221c}
+  .callout.tip{background:var(--sage-soft);border-color:#c6d4b6;color:var(--sage-deep)}
+  .callout.note{background:var(--amber-soft);border-color:#e7cd97;color:#6b4a13}
+  .callout h3{font-size:18px;margin-bottom:4px}
+  .callout ul{margin:8px 0 0 18px}
+  .callout li{margin:3px 0}
+
+  /* DAY TABS */
+  .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+  .tab{border:1px solid var(--line);background:var(--paper);color:var(--muted);
+    padding:9px 16px;border-radius:30px;cursor:pointer;font-family:'Mukta';font-size:15px;font-weight:600;transition:.18s}
+  .tab:hover{border-color:var(--sage)}
+  .tab.active{background:var(--sage);color:#fff;border-color:var(--sage)}
+  .day-panel{display:none;animation:fade .4s ease}
+  .day-panel.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+  .meal{background:var(--paper);border:1px solid var(--line);border-radius:16px;
+    padding:16px 18px;margin-bottom:14px;box-shadow:var(--shadow)}
+  .meal .time{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+  .meal .time .dot{width:10px;height:10px;border-radius:50%;background:var(--terra)}
+  .meal .time b{font-family:'Tillana';font-size:19px;color:var(--sage-deep)}
+  .meal .time small{color:var(--muted);font-size:13px;margin-left:auto}
+  .opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .opt{background:var(--bg);border:1px dashed var(--line);border-radius:12px;padding:12px 14px}
+  .opt .lbl{font-size:12px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--terra);margin-bottom:4px}
+  .opt p{font-size:15.5px}
+  @media(max-width:640px){.opts{grid-template-columns:1fr}}
+
+  /* EAT / AVOID */
+  .twocol{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media(max-width:760px){.twocol{grid-template-columns:1fr}}
+  .panel{border-radius:16px;padding:20px 22px;box-shadow:var(--shadow);border:1px solid}
+  .panel.good{background:#f1f6ea;border-color:#cfe0bb}
+  .panel.bad{background:#f9ece9;border-color:#ecc6bf}
+  .panel h3{font-size:20px;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+  .panel.good h3{color:var(--sage-deep)}
+  .panel.bad h3{color:var(--red)}
+  .panel ul{list-style:none}
+  .panel li{padding:6px 0 6px 26px;position:relative;border-bottom:1px solid rgba(0,0,0,.05);font-size:15.5px}
+  .panel li:last-child{border-bottom:none}
+  .panel.good li::before{content:"✓";position:absolute;left:0;color:var(--sage);font-weight:800}
+  .panel.bad li::before{content:"✕";position:absolute;left:0;color:var(--red);font-weight:800}
+
+  /* PHASE CARDS */
+  .phase{background:var(--paper);border:1px solid var(--line);border-left:5px solid var(--sage);
+    border-radius:14px;padding:18px 20px;margin-bottom:16px;box-shadow:var(--shadow)}
+  .phase.p1{border-left-color:var(--red)}
+  .phase.p2{border-left-color:var(--amber)}
+  .phase.p3{border-left-color:var(--sage)}
+  .phase .ph-tag{display:inline-block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;
+    padding:3px 10px;border-radius:20px;margin-bottom:8px}
+  .phase.p1 .ph-tag{background:var(--red-soft);color:var(--red)}
+  .phase.p2 .ph-tag{background:var(--amber-soft);color:var(--amber)}
+  .phase.p3 .ph-tag{background:var(--sage-soft);color:var(--sage-deep)}
+  .phase h3{font-size:19px;margin-bottom:6px}
+  .phase ul{margin:8px 0 0 18px}
+  .phase li{margin:4px 0}
+
+  /* ROUTINE GRID */
+  .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--shadow)}
+  .card .emoji{font-size:26px}
+  .card h3{font-size:18px;margin:6px 0;color:var(--sage-deep)}
+  .card p{font-size:15px;color:var(--muted)}
+
+  /* TRACKER */
+  .tracker{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--shadow);overflow-x:auto}
+  table{border-collapse:collapse;width:100%;min-width:520px}
+  th,td{border:1px solid var(--line);padding:10px;text-align:center;font-size:14.5px}
+  th{background:var(--sage-soft);color:var(--sage-deep);font-weight:700}
+  td:first-child,th:first-child{text-align:left;font-weight:600}
+  td input{width:18px;height:18px;accent-color:var(--sage);cursor:pointer}
+
+  footer{padding:40px 0;background:var(--sage-deep);color:#e8e2d4}
+  footer .wrap{text-align:center}
+  footer p{font-size:14px;color:#cfc8b6;max-width:75ch;margin:8px auto}
+  .print-btn{display:inline-block;margin-top:16px;background:var(--terra);color:#fff;border:none;
+    padding:11px 22px;border-radius:30px;font-family:'Mukta';font-weight:600;font-size:15px;cursor:pointer}
+  .toc-tip{font-size:13px;color:var(--muted);margin-top:6px}
+  @media print{header.nav,.print-btn{display:none}body{background:#fff}.day-panel{display:block!important}.tab{display:none}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <div class="brand">આરોગ્ય <span>યોજના</span></div>
+    <nav class="links">
+      <a href="#intro">પરિચય</a>
+      <a href="#alert">તાત્કાલિક સાવચેતી</a>
+      <a href="#diet">અઠવાડિક આહાર</a>
+      <a href="#eatavoid">શું ખાવું/ટાળવું</a>
+      <a href="#exercise">કસરત</a>
+      <a href="#routine">દિનચર્યા</a>
+      <a href="#checkup">તપાસ</a>
+      <a href="#tracker">ટ્રેકર</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero" id="intro">
+  <div class="wrap">
+    <span class="eyebrow">જીવનશૈલી પરિવર્તન યોજના</span>
+    <h1>સોરાયસિસ અને પાઈલ્સ માટે સંતુલિત જીવનશૈલી</h1>
+    <p class="sub">આ યોજના સંપૂર્ણ શાકાહારી આહાર પર આધારિત છે અને બંને સ્થિતિ માટે ઉપયોગી એવા સોજો ઘટાડનારા (anti-inflammatory) તથા ફાઈબરથી ભરપૂર ખોરાક પર ધ્યાન કેન્દ્રિત કરે છે. ધ્યેય રોગ "મટાડવાનો" નહીં, પણ તેને કાબૂમાં રાખીને જીવનની ગુણવત્તા સુધારવાનો છે.</p>
+    <div class="stats">
+      <div class="stat"><b>171 સેમી</b><small>ઊંચાઈ</small></div>
+      <div class="stat"><b>65–67 કિગ્રા</b><small>વજન (BMI ~22.6 — તંદુરસ્ત)</small></div>
+      <div class="stat"><b>100% શાકાહારી</b><small>ઈંડા વગર</small></div>
+      <div class="stat"><b>ડેસ્ક જોબ</b><small>10+ વર્ષ સોફ્ટવેર</small></div>
+    </div>
+  </div>
+</div>
+
+<!-- ALERT -->
+<section id="alert">
+  <div class="wrap">
+    <div class="sec-head"><div class="sec-num">!</div><h2>સૌથી પહેલા — તાત્કાલિક સાવચેતી</h2></div>
+    <p class="sec-intro">તમારી પાઈલ્સની સ્ટેપલર સર્જરી ફક્ત થોડા દિવસ પહેલાં જ થઈ છે. હાલના 2–4 અઠવાડિયા સૌથી નાજુક છે. નીચેની બાબતો સૌથી અગત્યની છે.</p>
+
+    <div class="callout warn">
+      <div class="ic">🏍️</div>
+      <div>
+        <h3>રોજની 50 કિમી બાઈક મુસાફરી — હાલ માટે જોખમી</h3>
+        <p>સર્જરી પછી લાંબા સમય સુધી બેસવું અને બાઈકના કંપન (vibration) સીધા ઘા પર દબાણ લાવે છે — જે રૂઝ આવવામાં વિલંબ કરે છે અને પાઈલ્સ ફરી થવાનું જોખમ વધારે છે.</p>
+        <ul>
+          <li>પહેલા થોડા અઠવાડિયા બાઈકને બદલે કેબ / કારપૂલ / ટ્રેન / વર્ક-ફ્રોમ-હોમ વિચારો.</li>
+          <li>ક્યારે બાઈક ફરી શરૂ કરવી — તે <b>તમારા સર્જનને જ પૂછીને</b> નક્કી કરો.</li>
+          <li>ફરી શરૂ કરો ત્યારે: કુશન-સીટ, વચ્ચે-વચ્ચે બ્રેક, અને ઊભા થઈને થોડું ચાલવું.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout note">
+      <div class="ic">🩺</div>
+      <div>
+        <h3>સર્જરી પછીની સંભાળ (પ્રથમ 2 અઠવાડિયા)</h3>
+        <ul>
+          <li>ભારે વજન ઉપાડવું નહીં, જોર લગાવવું નહીં (no straining), તીવ્ર કસરત નહીં.</li>
+          <li>દિવસમાં 1–2 વાર <b>સિટ્ઝ બાથ</b> (હૂંફાળા છીછરા પાણીમાં 15–20 મિનિટ બેસવું) — દુખાવો અને બળતરા ઘટાડે છે.</li>
+          <li>ભરપૂર પાણી + નરમ, ફાઈબરવાળો ખોરાક જેથી મળ કઠણ ન થાય.</li>
+          <li>શૌચ વખતે જોર ન કરો; ટોઈલેટમાં ફોન લઈને લાંબું ન બેસો.</li>
+          <li>થોડું લોહી પડવું શરૂઆતમાં સામાન્ય છે — પણ વધુ રક્તસ્રાવ, તાવ કે ખૂબ દુખાવો હોય તો તરત ડોક્ટરનો સંપર્ક કરો.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout tip">
+      <div class="ic">💬</div>
+      <div>
+        <h3>પ્રામાણિક વાત</h3>
+        <p>સોરાયસિસ એ લાંબા ગાળાનો ઓટોઈમ્યુન રોગ છે — તે સંપૂર્ણ "મટતો" નથી, પણ યોગ્ય આહાર–જીવનશૈલીથી ઘણો કાબૂમાં આવે છે. પાઈલ્સ સર્જરી પછી પણ ફરી થઈ શકે છે, પણ ફાઈબર, પાણી, કસરત અને ઓછું બેસવાથી તેનું જોખમ ઘણું ઘટે છે. આ યોજના તમારા ડોક્ટર/ડર્મેટોલોજિસ્ટ અને આયુર્વેદિક સારવારની <b>પૂરક</b> છે — તેનો વિકલ્પ નથી.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DIET -->
+<section id="diet">
+  <div class="wrap">
+    <div class="sec-head"><div class="sec-num">1</div><h2>અઠવાડિક આહાર યોજના</h2></div>
+    <p class="sec-intro">દરેક સમય માટે <b>2 વિકલ્પ</b> આપ્યા છે — જે ગમે કે ઘરમાં ઉપલબ્ધ હોય તે પસંદ કરો. દિવસ બદલવા માટે નીચેના ટૅબ પર ક્લિક કરો. ભોજન હળવું તેલ, વધુ શાક-કઠોળ-આખા ધાન અને ઓછા મસાલા સાથે બનાવવું.</p>
+
+    <div class="tabs" id="dayTabs"></div>
+    <div id="dayPanels"></div>
+
+    <div class="callout tip" style="margin-top:22px">
+      <div class="ic">💧</div>
+      <div>
+        <h3>આખા દિવસનો સામાન્ય નિયમ</h3>
+        <ul>
+          <li>દિવસભર <b>2.5–3 લિટર પાણી</b> — પાઈલ્સ માટે સૌથી અગત્યનું.</li>
+          <li>દરરોજ <b>1 ચમચી અળસી (flaxseed) પાવડર</b> અને થોડા અખરોટ/ચિયા — શાકાહારી ઓમેગા-3 માટે (સોરાયસિસમાં ઉપયોગી).</li>
+          <li>રસોઈમાં હળદર, આદુ, લસણ વાપરો; તેલ મર્યાદિત (ઓલિવ/સરસવ/મગફળી).</li>
+          <li>રાતનું ભોજન સૂવાના ઓછામાં ઓછા 2–3 કલાક પહેલાં અને હળવું.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EAT / AVOID -->
+<section id="eatavoid">
+  <div class="wrap">
+    <div class="sec-head"><div class="sec-num">2</div><h2>શું ખાવું અને શું ટાળવું</h2></div>
+    <p class="sec-intro">આ યાદી બંને સ્થિતિ (સોરાયસિસ + પાઈલ્સ) માટે સંયુક્ત રીતે બનાવેલી છે.</p>
+    <div class="twocol">
+      <div class="panel good">
+        <h3>✓ ભરપૂર ખાવું</h3>
+        <ul>
+          <li><b>લીલા પાંદડાવાળા શાક</b> — પાલક, મેથી, સરસવ, કોબીજ</li>
+          <li><b>રંગબેરંગી શાકભાજી</b> — ગાજર, બીટ, કોળું, ઘીલોડા, ભીંડા, દૂધી</li>
+          <li><b>આખા ધાન</b> — બાજરી, જુવાર, રાગી, ઓટ્સ, બ્રાઉન રાઈસ, દળિયા</li>
+          <li><b>કઠોળ અને ફણગાવેલા</b> — મગ, ચણા, મસૂર, રાજમા (પાચન મુજબ)</li>
+          <li><b>બીજ અને ડ્રાયફ્રૂટ</b> — અળસી, ચિયા, અખરોટ, બદામ</li>
+          <li><b>ફળ</b> — પપૈયા, સફરજન, જમરૂખ, દાડમ, બેરી, સંતરા</li>
+          <li><b>છાશ / દહીં</b> (પ્રોબાયોટિક) — પણ સોરાયસિસ વધે તો ઘટાડી જુઓ</li>
+          <li><b>હળદર, આદુ, લસણ</b> — કુદરતી anti-inflammatory</li>
+        </ul>
+      </div>
+      <div class="panel bad">
+        <h3>✕ ટાળવું / ઘટાડવું</h3>
+        <ul>
+          <li><b>દારૂ અને ધૂમ્રપાન</b> — બંને માટે સૌથી હાનિકારક</li>
+          <li><b>ખૂબ તીખું/મસાલેદાર</b> — પાઈલ્સમાં બળતરા વધારે</li>
+          <li><b>તળેલું અને જંક ફૂડ</b> — ભજીયા, વેફર, ફરસાણ</li>
+          <li><b>મેંદો / રિફાઈન્ડ</b> — મેંદાની વાનગી, સફેદ બ્રેડ</li>
+          <li><b>વધુ ખાંડ અને મીઠાઈ</b> — સોજો (inflammation) વધારે</li>
+          <li><b>પ્રોસેસ્ડ/પેકેજ્ડ</b> ખોરાક અને ઠંડા પીણાં</li>
+          <li><b>વધુ ચા/કોફી</b> — દિવસમાં 1–2 કપથી વધુ નહીં</li>
+          <li><b>વધુ ડેરી/ઘી-માખણ</b> — ઘટાડીને અસર જુઓ (વ્યક્તિગત)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXERCISE -->
+<section id="exercise">
+  <div class="wrap">
+    <div class="sec-head"><div class="sec-num">3</div><h2>શારીરિક પ્રવૃત્તિ (તબક્કાવાર)</h2></div>
+    <p class="sec-intro">સર્જરી પછી ધીમે ધીમે, તબક્કાવાર વધારવું. દરેક તબક્કો આગળ વધારતા પહેલા તમારા ડોક્ટરની મંજૂરી લેવી.</p>
+
+    <div class="phase p1">
+      <span class="ph-tag">તબક્કો 1 · અત્યારે (અઠવાડિયું 1–2)</span>
+      <h3>આરામ અને હળવી હલચલ</h3>
+      <ul>
+        <li>ઘરમાં દિવસમાં 3–4 વાર <b>5–10 મિનિટ ધીમું ચાલવું</b> (લોહીનું પરિભ્રમણ સુધારે).</li>
+        <li>ભારે વજન, સ્ક્વોટ્સ, જોરદાર core કસરત, સાઈકલિંગ — <b>નહીં</b>.</li>
+        <li>ઊંડા શ્વાસ (deep breathing) અને હળવી ગરદન-ખભા-ની હલચલ.</li>
+        <li>દિવસમાં 1–2 સિટ્ઝ બાથ ચાલુ રાખવા.</li>
+      </ul>
+    </div>
+
+    <div class="phase p2">
+      <span class="ph-tag">તબક્કો 2 · ~અઠવાડિયું 3–5 (ડોક્ટરની મંજૂરી પછી)</span>
+      <h3>ધીમી શરૂઆત</h3>
+      <ul>
+        <li>રોજ <b>20–30 મિનિટ ધીમું/મધ્યમ ચાલવું</b>.</li>
+        <li>હળવા યોગ — ભુજંગાસન, માર્જરી, બાલાસન, અનુલોમ-વિલોમ. જોર પડે તેવા આસન ટાળો.</li>
+        <li>હજુ પણ ભારે વજન અને જોર લગાવવાનું ટાળવું.</li>
+      </ul>
+    </div>
+
+    <div class="phase p3">
+      <span class="ph-tag">તબક્કો 3 · સંપૂર્ણ રૂઝ પછી (~6 અઠવાડિયા+)</span>
+      <h3>નિયમિત તંદુરસ્ત રૂટિન</h3>
+      <ul>
+        <li><b>30–45 મિનિટ ઝડપી ચાલવું</b> અથવા તરવું — અઠવાડિયે 5 દિવસ (સોજો ઘટાડે).</li>
+        <li>યોગ / સૂર્ય નમસ્કાર ધીમે ધીમે; હળવી strength કસરત.</li>
+        <li><b>શ્વાસ રોકીને જોર લગાવવાનું (Valsalva) ભારે વેઈટ ટાળો</b> — પાઈલ્સ ફરી થવાનું જોખમ.</li>
+        <li>સોરાયસિસ: ત્વચા ઘસાય/ઘા થાય તેવી પ્રવૃત્તિ ટાળો (ઘા પર નવી પેચ આવી શકે).</li>
+      </ul>
+    </div>
+
+    <div class="callout note">
+      <div class="ic">🪑</div>
+      <div>
+        <h3>ડેસ્ક જોબ માટે ખાસ — સૌથી અગત્યનું</h3>
+        <p>લાંબું એકધારું બેસવું પાઈલ્સનું મુખ્ય કારણ છે. <b>દર 30–45 મિનિટે ઊભા થઈ 2–3 મિનિટ ચાલો</b> કે સ્ટ્રેચ કરો. ફોન/ટાઈમર રિમાઈન્ડર રાખો. શક્ય હોય તો standing desk વાપરો.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ROUTINE -->
+<section id="routine">
+  <div class="wrap">
+    <div class="sec-head"><div class="sec-num">4</div><h2>દિનચર્યા અને જીવનશૈલીની આદતો</h2></div>
+    <p class="sec-intro">નાની રોજિંદી આદતો જ સૌથી મોટું પરિણામ આપે છે.</p>
+    <div class="grid3">
+      <div class="card"><div class="emoji">😴</div><h3>ઊંઘ</h3><p>દરરોજ 7–8 કલાક નિયમિત ઊંઘ. ઓછી ઊંઘ સોરાયસિસ ભડકાવે છે.</p></div>
+      <div class="card"><div class="emoji">🧘</div><h3>તણાવ વ્યવસ્થાપન</h3><p>તણાવ સોરાયસિસનું મોટું કારણ છે. રોજ 10 મિનિટ ધ્યાન/ઊંડા શ્વાસ, સ્ક્રીનથી બ્રેક.</p></div>
+      <div class="card"><div class="emoji">🚽</div><h3>શૌચની આદત</h3><p>કુદરતી હાજત રોકવી નહીં. જોર ન કરો. ટોઈલેટમાં લાંબું/ફોન સાથે ન બેસો.</p></div>
+      <div class="card"><div class="emoji">🧴</div><h3>ત્વચાની સંભાળ</h3><p>દરરોજ moisturizer લગાવો. હૂંફાળા (ગરમ નહીં) પાણીથી નહાવું, કઠોર સાબુ ટાળો, ધીમેથી લૂછો.</p></div>
+      <div class="card"><div class="emoji">☀️</div><h3>સૂર્યપ્રકાશ</h3><p>મર્યાદિત તડકો (વિટામિન D) સોરાયસિસમાં મદદરૂપ — પણ બળતરા/દાઝવાથી બચો.</p></div>
+      <div class="card"><div class="emoji">💧</div><h3>હાઈડ્રેશન</h3><p>દિવસભર પાણી; સવારે ઊઠીને હૂંફાળું પાણી પાચન અને મળ માટે સારું.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CHECKUP -->
+<section id="checkup">
+  <div class="wrap">
+    <div class="sec-head"><div class="sec-num">5</div><h2>તપાસ અને ડોક્ટર સાથે વાત</h2></div>
+    <div class="callout tip">
+      <div class="ic">🧪</div>
+      <div>
+        <h3>શાકાહારી હોવાથી આ ખાસ તપાસો</h3>
+        <ul>
+          <li><b>વિટામિન B12</b> — શુદ્ધ શાકાહારી (ઈંડા વગર)માં ઊણપ સામાન્ય. જરૂર પડે તો ડોક્ટરની સલાહથી પૂરક લો.</li>
+          <li><b>વિટામિન D</b> — સોરાયસિસ અને એકંદર સ્વાસ્થ્ય માટે મહત્વનું; લેવલ તપાસો.</li>
+          <li>નિયમિત ડર્મેટોલોજિસ્ટ ફોલો-અપ ચાલુ રાખો; આયુર્વેદિક સારવાર વિશે ડોક્ટરને જણાવો.</li>
+          <li>સર્જરી પછી ~4 અઠવાડિયે સર્જનની ફોલો-અપ તપાસ ચૂકવી નહીં.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout note">
+      <div class="ic">📌</div>
+      <div>
+        <h3>મહત્વની નોંધ</h3>
+        <p>કોઈ પણ સૂચવેલી દવા કે આયુર્વેદિક સારવાર ડોક્ટરને પૂછ્યા વગર બંધ ન કરો. દરેક વ્યક્તિનું શરીર અલગ છે — કયો ખોરાક તમને માફક આવે છે તે 2–3 અઠવાડિયા નોંધ રાખીને સમજો.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRACKER -->
+<section id="tracker">
+  <div class="wrap">
+    <div class="sec-head"><div class="sec-num">6</div><h2>અઠવાડિક ટ્રેકર</h2></div>
+    <p class="sec-intro">દરરોજ ટિક કરીને તમારી પ્રગતિ જુઓ. (પ્રિન્ટ કરી શકાય છે.)</p>
+    <div class="tracker">
+      <table>
+        <thead>
+          <tr><th>આદત</th><th>સોમ</th><th>મંગળ</th><th>બુધ</th><th>ગુરુ</th><th>શુક્ર</th><th>શનિ</th><th>રવિ</th></tr>
+        </thead>
+        <tbody id="trackerBody"></tbody>
+      </table>
+    </div>
+    <button class="print-btn" onclick="window.print()">🖨️ આ યોજના પ્રિન્ટ કરો</button>
+    <p class="toc-tip">ટિપ: ઉપરના મેનુમાંથી કોઈ પણ વિભાગ પર સીધા જઈ શકો છો.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p class="display" style="font-size:22px;color:#fff">તંદુરસ્તી એક દિવસમાં નહીં, રોજની નાની આદતોથી આવે છે.</p>
+    <p><b>અસ્વીકરણ (Disclaimer):</b> આ માહિતી શૈક્ષણિક અને સામાન્ય માર્ગદર્શન માટે છે, તબીબી સલાહનો વિકલ્પ નથી. તે વર્તમાન તબીબી સંશોધન અને માર્ગદર્શિકાઓ પર આધારિત છે — અન્ય દર્દીઓના કોઈ ખાનગી ડેટા પર નહીં. તમારી સ્થિતિ માટે હંમેશા તમારા સર્જન, ડર્મેટોલોજિસ્ટ અને આયુર્વેદિક ડોક્ટરની સલાહને પ્રાધાન્ય આપો.</p>
+  </div>
+</footer>
+
+<script>
+  const days = [
+    {key:'સોમ', name:'સોમવાર'},
+    {key:'મંગળ', name:'મંગળવાર'},
+    {key:'બુધ', name:'બુધવાર'},
+    {key:'ગુરુ', name:'ગુરુવાર'},
+    {key:'શુક્ર', name:'શુક્રવાર'},
+    {key:'શનિ', name:'શનિવાર'},
+    {key:'રવિ', name:'રવિવાર'},
+  ];
+
+  // meals: [ {time, note, a, b} ] for each day
+  const plan = [
+    // સોમવાર
+    [
+      {t:'સવારનો નાસ્તો', note:'~8 વાગ્યે', a:'શાકવાળા પૌંઆ + શેકેલી મગફળી + અળસી પાવડર', b:'મગની દાળનો ચીલા (વેજિટેબલ સાથે)'},
+      {t:'સવાર–બપોર વચ્ચે', note:'~11 વાગ્યે', a:'1 પપૈયાની વાટકી', b:'4–5 પલાળેલી બદામ + 2 અખરોટ'},
+      {t:'બપોરનું ભોજન', note:'~1 વાગ્યે', a:'જુવારના રોટલા + મગની દાળ + દૂધી શાક + કાકડી-ટમેટા સલાડ', b:'મલ્ટિગ્રેન રોટલી + મિક્સ વેજ + છાશ'},
+      {t:'સાંજનો નાસ્તો', note:'~5 વાગ્યે', a:'શેકેલા ચણા', b:'ફણગાવેલા મગની ચાટ'},
+      {t:'રાતનું ભોજન', note:'~8 વાગ્યે', a:'મગની હળવી ખીચડી + થોડું શાક', b:'વેજિટેબલ સૂપ + 1 રોટલી + ભીંડાનું શાક'},
+    ],
+    // મંગળવાર
+    [
+      {t:'સવારનો નાસ્તો', note:'~8 વાગ્યે', a:'ઓટ્સ ઉપમા (શાક સાથે)', b:'મેથીના થેપલા (ઓછા તેલે) + દહીં'},
+      {t:'સવાર–બપોર વચ્ચે', note:'~11 વાગ્યે', a:'1 સફરજન', b:'નારિયેળ પાણી'},
+      {t:'બપોરનું ભોજન', note:'~1 વાગ્યે', a:'બ્રાઉન રાઈસ + મસૂરની દાળ + પાલક શાક + સલાડ', b:'બાજરીના રોટલા + ચણાનું શાક + છાશ'},
+      {t:'સાંજનો નાસ્તો', note:'~5 વાગ્યે', a:'શેકેલા મખાના', b:'ફળ (દાડમ/જમરૂખ)'},
+      {t:'રાતનું ભોજન', note:'~8 વાગ્યે', a:'વેજિટેબલ દળિયા', b:'જુવાર રોટલી + લૌકી/કોળાનું શાક'},
+    ],
+    // બુધવાર
+    [
+      {t:'સવારનો નાસ્તો', note:'~8 વાગ્યે', a:'ઈડલી + સંભાર (ઓછા તેલે)', b:'બેસનનો ચીલા (શાક સાથે)'},
+      {t:'સવાર–બપોર વચ્ચે', note:'~11 વાગ્યે', a:'1 વાટકી બેરી/મોસમી ફળ', b:'છાશ'},
+      {t:'બપોરનું ભોજન', note:'~1 વાગ્યે', a:'મલ્ટિગ્રેન રોટલી + રાજમા + કાકડી સલાડ', b:'જુવાર રોટલા + ભીંડા + દાળ + છાશ'},
+      {t:'સાંજનો નાસ્તો', note:'~5 વાગ્યે', a:'શેકેલા ચણા-મમરા', b:'ગાજર-કાકડીના કટકા'},
+      {t:'રાતનું ભોજન', note:'~8 વાગ્યે', a:'મિક્સ વેજ સૂપ + 1 રોટલી', b:'મગ-ચોખાની હળવી ખીચડી'},
+    ],
+    // ગુરુવાર
+    [
+      {t:'સવારનો નાસ્તો', note:'~8 વાગ્યે', a:'રાગીની રાબ/પોરિજ', b:'વેજિટેબલ દળિયા'},
+      {t:'સવાર–બપોર વચ્ચે', note:'~11 વાગ્યે', a:'1 પિઅર/સફરજન', b:'2 અખરોટ + 4 બદામ'},
+      {t:'બપોરનું ભોજન', note:'~1 વાગ્યે', a:'બાજરી રોટલા + મેથીનું શાક + મગની દાળ + સલાડ', b:'બ્રાઉન રાઈસ + દાળ + દૂધી શાક + છાશ'},
+      {t:'સાંજનો નાસ્તો', note:'~5 વાગ્યે', a:'ફણગાવેલા ચણાની ચાટ', b:'1 વાટકી ફળ'},
+      {t:'રાતનું ભોજન', note:'~8 વાગ્યે', a:'વેજિટેબલ સૂપ + 1 રોટલી + શાક', b:'મગની હળવી ખીચડી'},
+    ],
+    // શુક્રવાર
+    [
+      {t:'સવારનો નાસ્તો', note:'~8 વાગ્યે', a:'શાકવાળા પૌંઆ + અળસી', b:'મગની દાળનો ચીલા'},
+      {t:'સવાર–બપોર વચ્ચે', note:'~11 વાગ્યે', a:'પપૈયું', b:'નારિયેળ પાણી'},
+      {t:'બપોરનું ભોજન', note:'~1 વાગ્યે', a:'જુવાર રોટલા + મિક્સ વેજ + દાળ + સલાડ', b:'મલ્ટિગ્રેન રોટલી + ચણાનું શાક + છાશ'},
+      {t:'સાંજનો નાસ્તો', note:'~5 વાગ્યે', a:'શેકેલા મખાના', b:'દાડમ/સંતરા'},
+      {t:'રાતનું ભોજન', note:'~8 વાગ્યે', a:'વેજિટેબલ દળિયા', b:'1 રોટલી + લૌકીનું શાક + દાળ'},
+    ],
+    // શનિવાર
+    [
+      {t:'સવારનો નાસ્તો', note:'~8:30 વાગ્યે', a:'ઓટ્સ ઉપમા', b:'ઈડલી + સંભાર'},
+      {t:'સવાર–બપોર વચ્ચે', note:'~11:30 વાગ્યે', a:'મોસમી ફળ', b:'છાશ'},
+      {t:'બપોરનું ભોજન', note:'~1:30 વાગ્યે', a:'બ્રાઉન રાઈસ + રાજમા + સલાડ', b:'બાજરી રોટલા + પાલક-મકાઈ શાક + દાળ'},
+      {t:'સાંજનો નાસ્તો', note:'~5 વાગ્યે', a:'શેકેલા ચણા', b:'ગાજર-કાકડી + હમસ (ચણાનું)'},
+      {t:'રાતનું ભોજન', note:'~8 વાગ્યે', a:'મિક્સ વેજ સૂપ + 1 રોટલી', b:'મગ-ચોખાની ખીચડી + થોડું શાક'},
+    ],
+    // રવિવાર
+    [
+      {t:'સવારનો નાસ્તો', note:'~8:30 વાગ્યે', a:'મેથીના થેપલા (ઓછા તેલે) + દહીં', b:'વેજિટેબલ ઉપમા'},
+      {t:'સવાર–બપોર વચ્ચે', note:'~11:30 વાગ્યે', a:'ફળોની વાટકી', b:'4 બદામ + 2 અખરોટ'},
+      {t:'બપોરનું ભોજન', note:'~1:30 વાગ્યે', a:'જુવાર/બાજરી રોટલા + મોસમી શાક + દાળ + સલાડ', b:'મલ્ટિગ્રેન રોટલી + મિક્સ વેજ + છાશ'},
+      {t:'સાંજનો નાસ્તો', note:'~5 વાગ્યે', a:'શેકેલા મખાના/ચણા', b:'મોસમી ફળ'},
+      {t:'રાતનું ભોજન', note:'~8 વાગ્યે', a:'હળવી ખીચડી + થોડું શાક', b:'વેજિટેબલ સૂપ + 1 રોટલી'},
+    ],
+  ];
+
+  const tabsEl = document.getElementById('dayTabs');
+  const panelsEl = document.getElementById('dayPanels');
+
+  days.forEach((d,i)=>{
+    const btn = document.createElement('button');
+    btn.className = 'tab' + (i===0?' active':'');
+    btn.textContent = d.name;
+    btn.onclick = ()=>{
+      document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+      document.querySelectorAll('.day-panel').forEach(p=>p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('panel-'+i).classList.add('active');
+    };
+    tabsEl.appendChild(btn);
+
+    const panel = document.createElement('div');
+    panel.className = 'day-panel' + (i===0?' active':'');
+    panel.id = 'panel-'+i;
+    plan[i].forEach(m=>{
+      const meal = document.createElement('div');
+      meal.className = 'meal';
+      meal.innerHTML = `
+        <div class="time"><span class="dot"></span><b>${m.t}</b><small>${m.note}</small></div>
+        <div class="opts">
+          <div class="opt"><div class="lbl">વિકલ્પ 1</div><p>${m.a}</p></div>
+          <div class="opt"><div class="lbl">વિકલ્પ 2</div><p>${m.b}</p></div>
+        </div>`;
+      panel.appendChild(meal);
+    });
+    panelsEl.appendChild(panel);
+  });
+
+  // tracker
+  const habits = [
+    '3 લિટર પાણી','ફાઈબરવાળો ખોરાક','અળસી/બીજ','ચાલવું/કસરત',
+    'દર 30–45 મિ. ઊભા થવું','7–8 કલાક ઊંઘ','ધ્યાન/શ્વાસ','દારૂ-ધૂમ્રપાન નહીં'
+  ];
+  const tb = document.getElementById('trackerBody');
+  habits.forEach(h=>{
+    const tr = document.createElement('tr');
+    let cells = `<td>${h}</td>`;
+    for(let i=0;i<7;i++) cells += `<td><input type="checkbox"></td>`;
+    tr.innerHTML = cells;
+    tb.appendChild(tr);
+  });
+</script>
+</body>
+</html>
